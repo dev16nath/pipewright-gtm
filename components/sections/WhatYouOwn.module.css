@@ -1,0 +1,139 @@
+.layout {
+  display: grid;
+  gap: var(--heading-gap);
+}
+
+@media (min-width: 1024px) {
+  .layout {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0;
+  }
+}
+
+.listWrap {
+  position: relative;
+  min-width: 0;
+}
+
+.list {
+  border-top: 1px solid var(--line);
+}
+
+@media (min-width: 1024px) {
+  .list {
+    border-left: 1px solid var(--line);
+  }
+}
+
+.item {
+  position: relative;
+  min-height: 112px;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 300ms ease;
+}
+
+/* the most recently ticked row is the "current row" from the design */
+.item[data-current] {
+  background-color: var(--surface);
+}
+
+/* grey rail: checkpoint centre to the next checkpoint centre */
+.item:not(:last-of-type)::after {
+  content: "";
+  position: absolute;
+  left: calc(var(--inset) + 11px);
+  top: 42px;
+  width: 2px;
+  height: calc(100% + 1px);
+  background: var(--track);
+}
+
+/* mint progress over the grey rail; OwnChecklist writes its scaleY from
+   the scroll position each frame */
+.fill {
+  position: absolute;
+  z-index: 1;
+  left: calc(var(--inset) + 11px);
+  width: 2px;
+  background: var(--mint);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+  pointer-events: none;
+}
+
+.itemInner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-start;
+  gap: 32px;
+  padding: 30px var(--inset) 28px;
+}
+
+.box {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background-color: var(--checkpoint);
+  transition: background-color 220ms ease;
+}
+
+.item[data-done] .box {
+  background-color: var(--mint);
+  animation: tickPop 420ms var(--ease-out);
+}
+
+.tick {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 160ms ease;
+}
+
+.item[data-done] .tick {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 340ms var(--ease-out) 90ms;
+}
+
+@keyframes tickPop {
+  0% {
+    transform: scale(0.82);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  margin-top: -2px;
+}
+
+.title {
+  font-size: 18px;
+  line-height: 24px;
+  font-weight: 500;
+}
+
+.body {
+  font-size: 14px;
+  line-height: 24px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .item[data-done] .box {
+    animation: none;
+  }
+
+  .item[data-done] .tick {
+    transition-duration: 160ms;
+    transition-delay: 0ms;
+  }
+}

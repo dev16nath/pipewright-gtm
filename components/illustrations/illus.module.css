@@ -1,0 +1,940 @@
+/* Shared pieces for the product illustrations (Figma "Edge light / *" and "Page / *"). */
+
+.box {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.abs {
+  position: absolute;
+}
+
+/* surfaces */
+.panel {
+  position: absolute;
+  border-radius: 6px;
+  background: var(--grad-panel);
+  box-shadow: var(--edge);
+}
+
+.lg {
+  border-radius: 9px;
+  box-shadow: inset 0 1.5px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+.raised {
+  background: var(--grad-raised);
+}
+
+.back {
+  background: var(--grad-back);
+}
+
+.toast {
+  background: var(--grad-toast);
+}
+
+/* layout */
+.row {
+  display: flex;
+  align-items: center;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.end {
+  display: flex;
+  align-items: center;
+  margin-left: auto;
+}
+
+.listRow {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 48px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: var(--grad-panel);
+  box-shadow: var(--edge);
+}
+
+.listRowLg {
+  height: 72px;
+  gap: 18px;
+  padding: 0 18px;
+  border-radius: 9px;
+  box-shadow: inset 0 1.5px 0 0 rgba(255, 255, 255, 0.09);
+}
+
+/* type: 1× artwork */
+.m13,
+.r13,
+.m12,
+.r12,
+.m11,
+.r11,
+.m19,
+.m18,
+.m16,
+.r16 {
+  white-space: nowrap;
+  color: var(--white);
+  font-weight: 500;
+}
+
+.m13,
+.r13 {
+  font-size: 13px;
+  line-height: 17px;
+}
+
+.m12,
+.r12 {
+  font-size: 12px;
+  line-height: 16px;
+}
+
+.m11,
+.r11 {
+  font-size: 11px;
+  line-height: 14px;
+}
+
+/* type: 1.5× artwork */
+.m19 {
+  font-size: 19.5px;
+  line-height: 25.5px;
+}
+
+.m18 {
+  font-size: 18px;
+  line-height: 24px;
+}
+
+.m16,
+.r16 {
+  font-size: 16.5px;
+  line-height: 21px;
+}
+
+.r13,
+.r12,
+.r11,
+.r16 {
+  font-weight: 400;
+  color: var(--muted);
+}
+
+.white {
+  color: var(--white);
+}
+
+.ink {
+  color: var(--ink);
+}
+
+/* small things */
+.pixel {
+  flex-shrink: 0;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--mint);
+}
+
+.pixelLg {
+  width: 9px;
+  height: 9px;
+  border-radius: 1.5px;
+}
+
+.tile {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+}
+
+.tileLg {
+  width: 36px;
+  height: 36px;
+  border-radius: 6px;
+}
+
+.mint {
+  background: var(--mint);
+}
+
+.cobalt {
+  background: var(--cobalt);
+}
+
+.grey {
+  background: var(--tile);
+}
+
+.rule {
+  height: 1px;
+  background: var(--track);
+}
+
+.ruleLg {
+  height: 1.5px;
+  background: var(--track);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 22px;
+  padding: 0 9px;
+  border-radius: 4px;
+  background: rgba(79, 240, 176, 0.14);
+  color: var(--mint);
+}
+
+.pulse {
+  animation: pulse 1600ms ease-in-out infinite;
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}
+
+/* cursor + name tag (Figma "Cursor") */
+.cursor {
+  position: absolute;
+  z-index: 2;
+  width: 60px;
+  height: 40px;
+}
+
+.cursorLg {
+  width: 90px;
+  height: 60px;
+}
+
+.pointer {
+  position: absolute;
+  left: -0.6px;
+  top: -0.6px;
+}
+
+.cursorLg .pointer {
+  left: -0.9px;
+  top: -0.9px;
+}
+
+.tag {
+  position: absolute;
+  left: 10px;
+  top: 18px;
+  display: flex;
+  align-items: center;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 4px;
+  background: var(--cobalt);
+  font-size: 13px;
+  line-height: 17px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.cursorLg .tag {
+  left: 15px;
+  top: 27px;
+  height: 33px;
+  padding: 0 10.5px;
+  border-radius: 6px;
+  font-size: 19.5px;
+  line-height: 25.5px;
+}
+
+/* app glyphs: drawn at 24px and scaled by --s */
+.glyph {
+  position: relative;
+  flex-shrink: 0;
+  width: calc(24px * var(--s, 1));
+  height: calc(24px * var(--s, 1));
+  border-radius: calc(4px * var(--s, 1));
+}
+
+.glyph i {
+  position: absolute;
+  border-radius: calc(1px * var(--s, 1));
+}
+
+/* ------------------------------------------------------------------
+   Entrance choreography: plays once when the illustration is first seen.
+   Every one-shot fills both ways and takes its delay from --t.
+   (Hover "live data" motion is separate: motion/hoverEffects.ts.)
+------------------------------------------------------------------- */
+.aRise,
+.aSlide,
+.aPop,
+.aGrowX,
+.aGrowY,
+.aGrowDown,
+.aDrop,
+.aCount,
+.aSlip {
+  animation-duration: 700ms;
+  animation-timing-function: var(--ease-out);
+  animation-delay: var(--t, 0ms);
+  animation-fill-mode: both;
+}
+
+.aRise {
+  animation-name: rise;
+}
+
+.aSlide {
+  animation-name: slide;
+  animation-duration: 600ms;
+}
+
+.aPop {
+  animation-name: pop;
+  animation-duration: 500ms;
+}
+
+.aGrowX {
+  animation-name: growX;
+  animation-duration: 1300ms;
+  transform-origin: 0 50%;
+}
+
+.aGrowY {
+  animation-name: growY;
+  transform-origin: 50% 100%;
+}
+
+.aGrowDown {
+  animation-name: growY;
+  animation-duration: 260ms;
+  animation-timing-function: linear;
+  transform-origin: 50% 0;
+}
+
+.aDrop {
+  animation-name: drop;
+  animation-duration: 600ms;
+}
+
+/* the lower pipe sits in line, then slips out of alignment */
+.aSlip {
+  animation-name: slip;
+  animation-duration: 900ms;
+  animation-timing-function: var(--ease-in-out);
+}
+
+/* integer counter: <span class="aCount" style="--to: 22" /> */
+.aCount {
+  animation-name: count;
+  animation-duration: 1300ms;
+  counter-reset: n var(--n);
+  font-variant-numeric: tabular-nums;
+}
+
+.aCount::after {
+  content: counter(n);
+}
+
+/* static counter that hover can animate: <span class="num" style="--n: 240" /> */
+.num {
+  counter-reset: n var(--n);
+  font-variant-numeric: tabular-nums;
+}
+
+.num::after {
+  content: counter(n);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+}
+
+@keyframes slide {
+  from {
+    opacity: 0;
+    transform: translate3d(-14px, 0, 0);
+  }
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+}
+
+@keyframes growX {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+@keyframes growY {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes drop {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -12px, 0);
+  }
+}
+
+@keyframes slip {
+  0% {
+    opacity: 0;
+    transform: translate3d(-8px, 0, 0);
+  }
+  25%,
+  45% {
+    opacity: 1;
+    transform: translate3d(-8px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes count {
+  from {
+    --n: 0;
+  }
+  to {
+    --n: var(--to);
+  }
+}
+
+/* cursor glides in from below-right on an inner wrapper, so the outer
+   [data-cursor] keeps its hover nudge */
+.cursorIn {
+  position: absolute;
+  inset: 0;
+  animation: cursorIn 900ms var(--ease-out) var(--t, 900ms) both;
+}
+
+@keyframes cursorIn {
+  from {
+    opacity: 0;
+    transform: translate3d(30px, 22px, 0);
+  }
+}
+
+/* 92 is scored last: grey chip warms to mint */
+.aHot {
+  animation: hot 450ms var(--ease-out) var(--t, 0ms) both;
+}
+
+@keyframes hot {
+  from {
+    background-color: #3a3a38;
+    color: var(--white);
+  }
+}
+
+/* ---------- Clay table loop: a soft enrichment scan down the rows */
+.scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 47px;
+  background: linear-gradient(90deg, transparent, rgba(79, 240, 176, 0.07) 30%, rgba(79, 240, 176, 0.07) 70%, transparent);
+  pointer-events: none;
+  animation: scan 4200ms var(--ease-in-out) 1800ms infinite both;
+}
+
+@keyframes scan {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  8% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+  58% {
+    opacity: 1;
+    transform: translate3d(0, 144px, 0);
+  }
+  70%,
+  100% {
+    opacity: 0;
+    transform: translate3d(0, 144px, 0);
+  }
+}
+
+/* ---------- Sequence loop (8s, 1% = 80ms). Runs the sequence to the end:
+     0–18%  Figma state: 1 sent, 2 live today (pings as it goes live)
+    18–22%  2 sends
+    24–28%  pipe runs on to 3, 3 goes live
+    42–46%  3 sends; 45–54% the list glides up one step
+    53–57%  pipe runs on to 4, 4 goes live
+    71–75%  4 sends; the finished run holds until 88%
+    88–100% reset: glide back, labels restore, 2 goes live again
+   Without animation (reduced motion) every piece rests on the Figma state. */
+.seqBox {
+  /* rows that glide above the artwork fade out instead of cutting off */
+  -webkit-mask-image: linear-gradient(180deg, transparent, #000 24px);
+  mask-image: linear-gradient(180deg, transparent, #000 24px);
+}
+
+.seqLoop {
+  animation-duration: 8000ms;
+  animation-delay: 1000ms;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-out);
+}
+
+/* states a step has not reached yet in the Figma frame */
+.seqLater {
+  opacity: 0;
+}
+
+/* status labels share one right-aligned cell and crossfade */
+.seqSlot {
+  display: grid;
+  align-items: center;
+  justify-items: end;
+}
+
+.seqSlot > * {
+  grid-area: 1 / 1;
+}
+
+.seqScroll {
+  animation-name: seqScroll;
+  animation-timing-function: var(--ease-in-out);
+}
+
+@keyframes seqScroll {
+  0%,
+  45% {
+    transform: none;
+  }
+  54%,
+  88% {
+    transform: translate3d(0, -64px, 0);
+  }
+  97%,
+  100% {
+    transform: none;
+  }
+}
+
+.seqLink {
+  background: var(--mint);
+  transform: scaleY(0);
+  transform-origin: 50% 0;
+}
+
+.seqLink3,
+.seqLink4 {
+  animation-timing-function: linear;
+}
+
+.seqLink3 {
+  animation-name: seqLink3;
+}
+
+.seqLink4 {
+  animation-name: seqLink4;
+}
+
+@keyframes seqLink3 {
+  0%,
+  24% {
+    opacity: 1;
+    transform: scaleY(0);
+  }
+  28%,
+  88% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  91% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+
+@keyframes seqLink4 {
+  0%,
+  53% {
+    opacity: 1;
+    transform: scaleY(0);
+  }
+  57%,
+  88% {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+  91% {
+    opacity: 0;
+    transform: scaleY(1);
+  }
+  92%,
+  100% {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+}
+
+/* tiles: cobalt while live, grey once sent */
+.seqTile2 {
+  animation-name: seqTile2;
+}
+
+.seqTile3 {
+  animation-name: seqTile3;
+}
+
+.seqTile4 {
+  animation-name: seqTile4;
+}
+
+@keyframes seqTile2 {
+  0%,
+  18% {
+    background-color: var(--cobalt);
+  }
+  22%,
+  98% {
+    background-color: var(--tile);
+  }
+  100% {
+    background-color: var(--cobalt);
+  }
+}
+
+@keyframes seqTile3 {
+  0%,
+  27% {
+    background-color: var(--tile);
+  }
+  28.5%,
+  42% {
+    background-color: var(--cobalt);
+  }
+  46%,
+  100% {
+    background-color: var(--tile);
+  }
+}
+
+@keyframes seqTile4 {
+  0%,
+  56% {
+    background-color: var(--tile);
+  }
+  57.5%,
+  71% {
+    background-color: var(--cobalt);
+  }
+  75%,
+  100% {
+    background-color: var(--tile);
+  }
+}
+
+/* a ring pings out of each tile as it goes live */
+.seqPing {
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  box-shadow: 0 0 0 2px var(--cobalt);
+  opacity: 0;
+}
+
+.seqPing2 {
+  animation-name: seqPing2;
+}
+
+.seqPing3 {
+  animation-name: seqPing3;
+}
+
+.seqPing4 {
+  animation-name: seqPing4;
+}
+
+@keyframes seqPing2 {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  0.5% {
+    opacity: 0.8;
+    transform: none;
+  }
+  9%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes seqPing3 {
+  0%,
+  28% {
+    opacity: 0;
+    transform: none;
+  }
+  28.5% {
+    opacity: 0.8;
+    transform: none;
+  }
+  37%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+@keyframes seqPing4 {
+  0%,
+  57% {
+    opacity: 0;
+    transform: none;
+  }
+  57.5% {
+    opacity: 0.8;
+    transform: none;
+  }
+  66%,
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+
+/* status labels: Day n → Today → Sent */
+.seqDay3 {
+  animation-name: seqDay3;
+}
+
+.seqDay4 {
+  animation-name: seqDay4;
+}
+
+.seqToday2 {
+  animation-name: seqToday2;
+}
+
+.seqToday3 {
+  animation-name: seqToday3;
+}
+
+.seqToday4 {
+  animation-name: seqToday4;
+}
+
+.seqSent2 {
+  animation-name: seqSent2;
+}
+
+.seqSent3 {
+  animation-name: seqSent3;
+}
+
+.seqSent4 {
+  animation-name: seqSent4;
+}
+
+@keyframes seqDay3 {
+  0%,
+  28% {
+    opacity: 1;
+  }
+  30%,
+  91% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes seqDay4 {
+  0%,
+  57% {
+    opacity: 1;
+  }
+  59%,
+  91% {
+    opacity: 0;
+  }
+  94%,
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes seqToday2 {
+  0%,
+  18% {
+    opacity: 1;
+  }
+  20%,
+  98% {
+    opacity: 0;
+  }
+  100% {
+    opacity: 1;
+  }
+}
+
+@keyframes seqToday3 {
+  0%,
+  28.5% {
+    opacity: 0;
+  }
+  31%,
+  42% {
+    opacity: 1;
+  }
+  44%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes seqToday4 {
+  0%,
+  57.5% {
+    opacity: 0;
+  }
+  60%,
+  71% {
+    opacity: 1;
+  }
+  73%,
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes seqSent2 {
+  0%,
+  19% {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+  22%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  91%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes seqSent3 {
+  0%,
+  43% {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+  46%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  91%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes seqSent4 {
+  0%,
+  72% {
+    opacity: 0;
+    transform: translate3d(-6px, 0, 0);
+  }
+  75%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  91%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pulse,
+  .scan,
+  .seqLoop,
+  .cursorIn,
+  .aSlip,
+  .aCount,
+  .aHot {
+    animation: none;
+  }
+
+  .aCount {
+    counter-reset: n var(--to);
+  }
+
+  .aRise,
+  .aSlide,
+  .aPop,
+  .aGrowX,
+  .aGrowY,
+  .aGrowDown,
+  .aDrop {
+    animation-name: fade;
+    animation-duration: 400ms;
+  }
+}

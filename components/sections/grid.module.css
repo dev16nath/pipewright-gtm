@@ -1,0 +1,80 @@
+/*
+  Hairline grids. Cells sit on a 1px-gapped grid whose background is the
+  line colour, so internal lines stay correct at every column count.
+  Top and bottom rules are the grid's own borders.
+*/
+.lined {
+  display: grid;
+  gap: 1px;
+  background: var(--line);
+  border-block: 1px solid var(--line);
+}
+
+.lined > * {
+  background: var(--bg);
+}
+
+.afterHeading {
+  margin-top: var(--heading-gap);
+}
+
+.two,
+.three {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 768px) {
+  .two {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .twoWide {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* Cells stay opaque so the 1px grid never shows through; the inner
+   wrapper is what fades in on scroll. */
+.cell {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.inner {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+/* Text block under an illustration: 40 / 40 / 48 padding */
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 40px var(--inset) 48px;
+}
+
+.ruled {
+  border-top: 1px solid var(--line);
+}
+
+.cellTitle {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.cellBody {
+  max-width: 480px;
+  font-size: 14px;
+  line-height: 24px;
+  text-wrap: pretty;
+}

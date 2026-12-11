@@ -1,0 +1,137 @@
+.track {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: var(--heading-gap);
+}
+
+.card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  background: var(--grad-step);
+  box-shadow: var(--edge);
+  transform-origin: 50% 0;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 40px;
+  padding: clamp(24px, 3.756vw + 9.92px, 64px);
+}
+
+.copyTop {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  max-width: 480px;
+  font-size: var(--fs-h3);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.body {
+  max-width: 440px;
+  font-size: 18px;
+  line-height: 28px;
+  text-wrap: pretty;
+}
+
+.progress {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 1px;
+  background: var(--track);
+}
+
+.dotOn {
+  background: var(--mint);
+}
+
+.illus {
+  min-width: 0;
+  border-top: 1px solid var(--line);
+}
+
+.hold {
+  display: none;
+}
+
+@media (min-width: 1024px) {
+  .card {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    height: 480px;
+  }
+
+  .illus {
+    border-top: 0;
+    border-left: 1px solid var(--line);
+  }
+}
+
+/*
+  Pinned stack. Every slot sticks at the same top; StepStack.tsx moves the
+  covered cards up 16px and narrows them as the next one lands.
+  The query must match STACK_QUERY in StepStack.tsx.
+*/
+@media (min-width: 1024px) and (min-height: 640px) and (prefers-reduced-motion: no-preference) {
+  .track {
+    gap: 14svh;
+  }
+
+  .slot {
+    position: sticky;
+    top: max(24px, calc(50svh - 256px));
+    height: 512px;
+  }
+
+  .card {
+    transform: translate3d(0, 32px, 0);
+    will-change: transform;
+  }
+
+  .hold {
+    display: block;
+    height: 12svh;
+  }
+}
+
+/*
+  The same stack on phones and tablets. StepStack.tsx sets [data-stack] only
+  when the tallest card fits the screen, and supplies that card height
+  (--stack-card, given to every card so none peeks out below the front one)
+  and a top that centres the stack (--stack-top). Extra height goes to the
+  copy, between the text and the step dots.
+*/
+@media (max-width: 1023px) and (prefers-reduced-motion: no-preference) {
+  .track[data-stack] {
+    gap: 14svh;
+  }
+
+  .track[data-stack] .slot {
+    position: sticky;
+    top: var(--stack-top);
+  }
+
+  .track[data-stack] .card {
+    grid-template-rows: minmax(0, 1fr) auto;
+    min-height: var(--stack-card);
+    transform: translate3d(0, 32px, 0);
+    will-change: transform;
+  }
+
+  .track[data-stack] .hold {
+    display: block;
+    height: 12svh;
+  }
+}

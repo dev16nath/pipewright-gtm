@@ -1,0 +1,40 @@
+.container {
+  container-type: inline-size;
+}
+
+.frame {
+  /* uniform scale: min(1, (cell width − 32px) / artwork width) */
+  --k: min(1, tan(atan2(100cqw - 32px, var(--w))));
+  position: relative;
+  height: calc(var(--fh) * var(--k));
+  overflow: hidden;
+}
+
+.frame::before,
+.frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 2×2 dots, 8% white, 16px pitch, first dot at (8, 8) */
+.frame::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16'%3E%3Crect x='8' y='8' width='2' height='2' fill='%23fff' fill-opacity='0.08'/%3E%3C/svg%3E");
+  background-size: 16px 16px;
+}
+
+.frame::after {
+  background: linear-gradient(180deg, transparent, var(--fade));
+}
+
+.art {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  width: var(--w);
+  height: var(--h);
+  transform: translateX(-50%) scale(var(--k));
+  transform-origin: 50% 100%;
+}

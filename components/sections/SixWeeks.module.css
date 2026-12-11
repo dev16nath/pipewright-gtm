@@ -1,0 +1,299 @@
+.scroller {
+  margin-top: var(--heading-gap);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: thin;
+  scrollbar-color: var(--line) transparent;
+}
+
+.scroller:focus-visible {
+  outline-offset: -2px;
+}
+
+@media (min-width: 1100px) {
+  .scroller {
+    overflow-x: visible;
+  }
+}
+
+/* 6 equal weeks; a 56px header then four 64px phase rows 16px apart */
+.timeline {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-rows: 56px repeat(4, 64px);
+  row-gap: 16px;
+  padding-bottom: 16px;
+  border-block: 1px solid var(--line);
+}
+
+/* Below 1100px the plan keeps its proportions and scrolls sideways */
+@media (max-width: 1099px) {
+  .timeline {
+    min-width: 1040px;
+  }
+}
+
+/* rule under the week labels */
+.timeline::before {
+  content: "";
+  position: absolute;
+  top: 56px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--line);
+}
+
+.columns {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+
+.columns > span + span {
+  border-left: 1px solid var(--line);
+}
+
+.columns > .current {
+  background: var(--surface);
+}
+
+.week {
+  position: relative;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 24px;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.today {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  padding: 0 10px;
+  border-radius: 4px;
+  background: var(--mint);
+  color: var(--ink);
+  font-size: 11px;
+  line-height: 14px;
+}
+
+.todayLine {
+  position: relative; /* paint above the absolutely positioned column backdrop */
+  grid-column: 3;
+  grid-row: 2 / 6;
+  justify-self: center;
+  width: 2px;
+  background: var(--mint);
+}
+
+.phase {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+  margin-inline: 16px;
+  padding: 0 16px;
+  overflow: hidden;
+  border-radius: 4px;
+  background: var(--grad-blue);
+  box-shadow: var(--edge-strong);
+  clip-path: inset(0 0 0 0 round 4px);
+  transition: clip-path 800ms var(--ease-out) var(--pd, 0ms);
+}
+
+/* Phases draw left → right, like bars being laid on a plan */
+:global(.js) .timeline:not([data-shown]) .phase {
+  clip-path: inset(0 100% 0 0 round 4px);
+}
+
+.handover {
+  background: var(--grad-mint);
+  box-shadow: var(--edge-mint);
+  color: var(--ink);
+}
+
+.phaseText {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.phaseTitle {
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.phaseMeta {
+  font-size: 12px;
+  line-height: 16px;
+  white-space: nowrap;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  font-size: 12px;
+  line-height: 16px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.statusRegular {
+  font-weight: 400;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  background: var(--mint);
+}
+
+.progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  background: var(--mint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .phase {
+    transition: opacity 400ms ease var(--pd, 0ms);
+  }
+
+  :global(.js) .timeline:not([data-shown]) .phase {
+    clip-path: inset(0 0 0 0 round 4px);
+    opacity: 0;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Live plan loop (4s), starting once the plan has drawn in. Nothing is
+   redrawn; light just moves through what is already there:
+     0–24%   the Today chip pings
+     4–48%   a pulse runs down the Today line
+     28–64%  as it passes the Build bar, light runs along its progress
+   Loops pause off screen ([data-loop]) and are off for reduced motion.
+------------------------------------------------------------------- */
+.today {
+  position: relative;
+}
+
+.todayPing,
+.todayRun,
+.progressRun {
+  position: absolute;
+  pointer-events: none;
+  animation-duration: 4000ms;
+  animation-delay: 1800ms;
+  animation-iteration-count: infinite;
+  animation-fill-mode: both;
+}
+
+.todayPing {
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: 0 0 0 1.5px var(--mint);
+  opacity: 0;
+  animation-name: todayPing;
+  animation-timing-function: var(--ease-out);
+}
+
+@keyframes todayPing {
+  0% {
+    opacity: 0;
+    transform: none;
+  }
+  1% {
+    opacity: 0.7;
+    transform: none;
+  }
+  24%,
+  100% {
+    opacity: 0;
+    transform: scale(1.2, 1.42);
+  }
+}
+
+/* clip the light to each line's length, but let its glow spill sideways */
+.todayLine {
+  clip-path: inset(0 -6px);
+}
+
+.progress {
+  clip-path: inset(-6px 0);
+}
+
+/* a soft comet: white core, mint halo */
+.todayRun,
+.progressRun {
+  background: radial-gradient(closest-side, #fff, rgba(79, 240, 176, 0.45) 50%, transparent);
+}
+
+.todayRun {
+  top: 0;
+  left: -4px;
+  right: -4px;
+  height: 28%;
+  transform: translate3d(0, -100%, 0);
+  animation-name: todayRun;
+  animation-timing-function: var(--ease-in-out);
+}
+
+@keyframes todayRun {
+  0%,
+  4% {
+    transform: translate3d(0, -100%, 0);
+  }
+  48%,
+  100% {
+    transform: translate3d(0, 360%, 0);
+  }
+}
+
+.progressRun {
+  top: -4px;
+  bottom: -4px;
+  left: 0;
+  width: 32%;
+  transform: translate3d(-100%, 0, 0);
+  animation-name: progressRun;
+  animation-timing-function: var(--ease-in-out);
+}
+
+@keyframes progressRun {
+  0%,
+  28% {
+    transform: translate3d(-100%, 0, 0);
+  }
+  64%,
+  100% {
+    transform: translate3d(320%, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .todayPing,
+  .todayRun,
+  .progressRun {
+    animation: none;
+  }
+}

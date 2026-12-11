@@ -1,0 +1,22 @@
+.heading {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 20px;
+  padding-inline: var(--inset);
+}
+
+.title {
+  max-width: 760px;
+  font-size: var(--fs-h2);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.sub {
+  max-width: 520px;
+  font-size: 16px;
+  line-height: 24px;
+  text-wrap: pretty;
+}

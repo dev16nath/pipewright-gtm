@@ -1,0 +1,331 @@
+/* ------------------------------------------------------------------
+   Pipewright: design tokens
+   Every value is taken from the Figma frame "Pipewright / Full page".
+   Fluid values interpolate between 375px and 1440px viewports and
+   land exactly on the Figma number at 1440.
+------------------------------------------------------------------- */
+:root {
+  /* colour */
+  --bg: #1c1c1b;
+  --line: #42423f;
+  --surface: #222221;
+  --surface-plan: #232322;
+  --nav-item: #272726;
+  --nav-item-hover: #30302e;
+  --mint: #4ff0b0;
+  --mint-hover: #6cf5c3;
+  --cobalt: #3b5bff;
+  --track: #3e3e3b;
+  --checkpoint: #2d2d2b;
+  --tile: #4a4a46;
+  --muted: #cfcfca;
+  --ink: #1c1c1b;
+  --white: #ffffff;
+
+  /* gradients (all top → bottom in the design) */
+  --grad-blue: linear-gradient(180deg, #4b69ff, #3552f0);
+  --grad-bar: linear-gradient(180deg, #5c78ff, #3550f0);
+  --grad-bar-mint: linear-gradient(180deg, #86f8cf, #40e2a2);
+  --grad-mint: linear-gradient(180deg, #6cf5c3, #45e3a5);
+  --grad-panel: linear-gradient(180deg, #30302e, #242423);
+  --grad-raised: linear-gradient(180deg, #3a3a38, #2d2d2b);
+  --grad-toast: linear-gradient(180deg, #454542, #363633);
+  --grad-back: linear-gradient(180deg, #2a2a28, #1f1f1e);
+  --grad-icon: linear-gradient(180deg, #52524e, #444441);
+  --grad-step: linear-gradient(180deg, #252524, #1f1f1e);
+
+  /* edge light: 1px inner highlight on raised surfaces */
+  --edge: inset 0 1px 0 0 rgba(255, 255, 255, 0.09);
+  --edge-strong: inset 0 1px 0 0 rgba(255, 255, 255, 0.18);
+  --edge-mint: inset 0 1px 0 0 rgba(255, 255, 255, 0.35);
+
+  /* motion (Emil Kowalski curves) */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  /* hero choreography waits for the welcome intro when it plays */
+  --intro: 0ms;
+  --intro-nav: 0ms;
+
+  /* layout: 80px rails, 40px inner inset, 1280px content at 1440 */
+  --page-max: 1440px;
+  --rail: clamp(16px, 6.009vw - 6.54px, 80px);
+  --inset: clamp(16px, 2.254vw + 7.55px, 40px);
+  --gutter: calc(var(--rail) + var(--inset));
+  --section-y: clamp(64px, 3.005vw + 52.73px, 96px);
+  --heading-gap: clamp(48px, 4.507vw + 31.1px, 96px);
+
+  /* type */
+  --font: var(--font-manrope), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-display: clamp(40px, 2.254vw + 31.55px, 64px);
+  --fs-h2: clamp(32px, 0.7512vw + 29.18px, 40px);
+  --fs-h3: clamp(26px, 0.5634vw + 23.89px, 32px);
+}
+
+:root.intro {
+  --intro: 1000ms;
+  --intro-nav: 1550ms;
+}
+
+/* skipping the intro pulls the hero choreography forward */
+:root.intro.intro-skip {
+  --intro: 0ms;
+  --intro-nav: 0ms;
+}
+
+/* Typed properties so counters and the logo sweep interpolate smoothly */
+@property --n {
+  syntax: "<integer>";
+  inherits: false;
+  initial-value: 0;
+}
+
+@property --sweep {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+
+/* ------------------------------------------------------------------
+   Reset + mobile baseline
+------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+* {
+  margin: 0;
+}
+
+html {
+  background: var(--bg);
+  color-scheme: dark;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  min-height: 100svh;
+  background: var(--bg);
+  color: var(--white);
+  font-family: var(--font);
+  font-size: 16px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+a,
+button {
+  touch-action: manipulation;
+}
+
+ul,
+ol {
+  list-style: none;
+  padding: 0;
+}
+
+img,
+svg {
+  display: block;
+}
+
+h1,
+h2,
+h3,
+p,
+dt,
+dd {
+  font-size: inherit;
+  font-weight: inherit;
+  overflow-wrap: break-word;
+}
+
+:focus-visible {
+  outline: 2px solid var(--mint);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ------------------------------------------------------------------
+   Page frame: the two hairlines that run the full height of the
+   design at x=80 and x=1359 sit above every section.
+------------------------------------------------------------------- */
+.page {
+  position: relative;
+  max-width: var(--page-max);
+  margin-inline: auto;
+}
+
+.page::before,
+.page::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: var(--line);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.page::before {
+  left: var(--rail);
+}
+
+.page::after {
+  right: var(--rail);
+}
+
+.section {
+  position: relative;
+  padding: var(--section-y) var(--rail);
+}
+
+/* Design line breaks are kept on tablet and up; on phones the
+   heading flows and balances naturally. */
+.ln {
+  display: inline;
+}
+
+@media (min-width: 768px) {
+  .ln {
+    display: block;
+  }
+}
+
+/* ------------------------------------------------------------------
+   Motion system
+   [data-reveal]  fades + rises 16px once it enters the viewport
+   [data-trigger] only receives [data-shown]; children animate off it
+   The hidden state only applies when JS is running (html.js).
+------------------------------------------------------------------- */
+/* Note: CSS modules scope keyframe names, so every module defines the
+   keyframes it uses locally. */
+
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 16px, 0);
+  transition:
+    opacity 600ms var(--ease-out) var(--d, 0ms),
+    transform 600ms var(--ease-out) var(--d, 0ms);
+}
+
+.js [data-reveal][data-shown] {
+  opacity: 1;
+  transform: none;
+}
+
+/* Keyframe choreography inside a trigger waits on its first frame until
+   the trigger is seen, and loops pause whenever they leave the screen. */
+.js [data-trigger]:not([data-shown]) * {
+  animation-play-state: paused !important;
+}
+
+[data-loop]:not([data-inview]) * {
+  animation-play-state: paused !important;
+}
+
+/* Bars and fills that draw themselves once their illustration is seen */
+.grow-x,
+.grow-y,
+.drop-in {
+  transition:
+    transform 900ms var(--ease-out) var(--gd, 250ms),
+    opacity 500ms var(--ease-out) var(--gd, 250ms);
+}
+
+.grow-x {
+  transform-origin: 0 50%;
+}
+
+.grow-y {
+  transform-origin: 50% 100%;
+}
+
+.grow-y-top {
+  transform-origin: 50% 0;
+}
+
+.js [data-trigger]:not([data-shown]) .grow-x {
+  transform: scaleX(0);
+}
+
+.js [data-trigger]:not([data-shown]) .grow-y {
+  transform: scaleY(0);
+}
+
+.js [data-trigger]:not([data-shown]) .drop-in {
+  opacity: 0;
+  transform: translate3d(0, -8px, 0);
+}
+
+/* Decorative cursors drift a few pixels when their card is hovered */
+[data-cursor] {
+  transition: transform 300ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .hover-card:hover [data-cursor] {
+    transform: translate3d(6px, -4px, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .js [data-reveal] {
+    transform: none;
+    transition: opacity 400ms ease var(--d, 0ms);
+  }
+
+  .grow-x,
+  .grow-y,
+  .drop-in {
+    transition: opacity 400ms ease var(--gd, 0ms);
+  }
+
+  .js [data-trigger]:not([data-shown]) .grow-x,
+  .js [data-trigger]:not([data-shown]) .grow-y,
+  .js [data-trigger]:not([data-shown]) .drop-in {
+    transform: none;
+    opacity: 0;
+  }
+
+  [data-cursor] {
+    transition: none;
+  }
+
+  .hover-card:hover [data-cursor] {
+    transform: none;
+  }
+}

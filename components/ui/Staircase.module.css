@@ -1,0 +1,148 @@
+/*
+  Every dimension is Figma px × --u. --u is 1px from 1100px viewports up
+  and scales down on smaller screens so the steps keep their proportions.
+  Glyph tops are the Figma cap-trimmed tops minus Manrope's cap offset
+  inside a 1:1 line box (0.5 − 0.337 em ≈ 185.17px at 1136px).
+*/
+.stair {
+  --u: clamp(0.42px, calc(100vw / 1100), 1px);
+  position: relative;
+  z-index: 6; /* above the page hairlines, as in Figma */
+  height: calc(328 * var(--u));
+}
+
+/* hero: after the intro and headline; closing section: on reveal */
+.onLoad {
+  --start: calc(var(--intro) + 380ms);
+}
+
+.onReveal {
+  --start: 0ms;
+}
+
+.block {
+  position: absolute;
+  overflow: hidden;
+  animation: wipe 700ms var(--ease-out) both;
+}
+
+.glyph {
+  animation: glyphSettle 1100ms var(--ease-out) both;
+}
+
+.glyph {
+  position: absolute;
+  font-size: calc(1136 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.02em;
+  font-weight: 400;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.b1 {
+  left: 0;
+  top: 0;
+  width: calc(304 * var(--u));
+  height: calc(144 * var(--u));
+  background: var(--cobalt);
+  animation-delay: var(--start);
+}
+
+.b1 .glyph {
+  left: calc(-517 * var(--u));
+  top: calc(-513.17 * var(--u));
+  color: var(--mint);
+}
+
+.b2 {
+  left: calc(304 * var(--u));
+  top: calc(144 * var(--u));
+  width: calc(208 * var(--u));
+  height: calc(96 * var(--u));
+  background: var(--mint);
+  animation-delay: calc(var(--start) + 120ms);
+}
+
+.b2 .glyph {
+  left: calc(-587 * var(--u));
+  top: calc(-654.17 * var(--u));
+  color: var(--cobalt);
+}
+
+.b3 {
+  left: calc(512 * var(--u));
+  top: calc(240 * var(--u));
+  width: calc(120 * var(--u));
+  height: calc(56 * var(--u));
+  background: var(--cobalt);
+  animation-delay: calc(var(--start) + 220ms);
+}
+
+.b3 .glyph {
+  left: calc(-940 * var(--u));
+  top: calc(-815.17 * var(--u));
+  color: var(--mint);
+}
+
+/* Runs right and stops where it meets the page's right hairline. The stair
+   sits inside the --gutter padding, so that hairline is --inset past its
+   right edge; the 1px keeps the hairline itself visible. */
+.line {
+  left: calc(632 * var(--u));
+  right: calc(1px - var(--inset));
+  top: calc(296 * var(--u));
+  height: calc(32 * var(--u));
+  background: var(--mint);
+  animation-duration: 1200ms;
+  animation-delay: calc(var(--start) + 300ms);
+}
+
+/* Each glyph slides a touch inside its block as the block opens,
+   so the crops feel cut from one moving word. */
+.b1 .glyph {
+  animation-delay: var(--start);
+}
+
+.b2 .glyph {
+  animation-delay: calc(var(--start) + 120ms);
+}
+
+.b3 .glyph {
+  animation-delay: calc(var(--start) + 220ms);
+}
+
+@keyframes wipe {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes glyphSettle {
+  from {
+    translate: calc(-40 * var(--u)) 0;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* (The closing-section variant is held on its first frame until seen by the
+   global [data-trigger] rule in globals.css.) */
+
+@media (prefers-reduced-motion: reduce) {
+  .block {
+    animation-name: fade;
+    animation-duration: 400ms;
+  }
+
+  .glyph {
+    animation: none;
+  }
+}

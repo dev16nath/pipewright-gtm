@@ -1,0 +1,287 @@
+/* Horizontal rules run rail to rail and meet the page hairlines;
+   content sits one inset in from them, like every other section. */
+.footer {
+  display: flex;
+  flex-direction: column;
+  padding: 80px var(--rail) var(--inset);
+  font-size: 14px;
+  line-height: 20px;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+  padding: 0 var(--inset) 80px;
+}
+
+.about {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  max-width: 320px;
+}
+
+.tagline {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.note {
+  color: var(--muted);
+}
+
+.links {
+  display: flex;
+  gap: 96px;
+}
+
+.column,
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.heading {
+  font-weight: 500;
+}
+
+/* Link hover: the site's status pixel steps in and the label makes room
+   for it (same language as the buttons). */
+.link {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.link::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 7.5px;
+  width: 5px;
+  height: 5px;
+  border-radius: 1px;
+  background: var(--mint);
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.link::before,
+.linkLabel {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+.linkLabel {
+  display: inline-block;
+}
+
+.meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  padding: 24px var(--inset) 0;
+  border-top: 1px solid var(--line);
+}
+
+.toTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.arrow {
+  transition:
+    transform 200ms var(--ease-out),
+    color 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .link:hover::before {
+    opacity: 1;
+    transform: none;
+  }
+
+  .link:hover .linkLabel {
+    transform: translate3d(12px, 0, 0);
+  }
+
+  .toTop:hover .arrow {
+    color: var(--mint);
+    transform: translate3d(0, -3px, 0);
+  }
+}
+
+/* ------------------------------------------------------------------
+   Wordmark: the logo at full content width.
+     0 – 800     quarter-wheel sweeps round (as in the intro)
+   150 – 1360    letters rise, 45ms apart
+  1000 – 2600    one band of light crosses the letters
+   Hover (mouse): a mint light, masked to the letters, trails the pointer.
+------------------------------------------------------------------- */
+.word {
+  position: relative;
+  margin: clamp(40px, 2.254vw + 31.55px, 64px) var(--inset) 0;
+  aspect-ratio: 134.681 / 24.0005;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wheel,
+.letters,
+.light {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+
+/* 21.6 of the 134.681 logo width */
+.wheel {
+  width: 16.038%;
+  height: auto;
+  -webkit-mask-image: conic-gradient(from 0deg at 0% 100%, #000 var(--sweep), transparent calc(var(--sweep) + 1deg));
+  mask-image: conic-gradient(from 0deg at 0% 100%, #000 var(--sweep), transparent calc(var(--sweep) + 1deg));
+  animation: sweep 800ms var(--ease-out) both;
+}
+
+.letters {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.letter {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation: rise 900ms var(--ease-out) calc(150ms + var(--i) * 45ms) both;
+}
+
+.light {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+}
+
+/* Entrance: a soft band the width of the word, slid from off the left to off the right */
+.band {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 36%,
+    rgba(79, 240, 176, 0.4) 46%,
+    rgba(134, 248, 207, 0.95) 50%,
+    rgba(79, 240, 176, 0.4) 54%,
+    transparent 64%
+  );
+  transform: translate3d(-66%, 0, 0);
+  animation: band 1600ms var(--ease-in-out) 1000ms both;
+}
+
+/* Hover: positioned by footerLight.ts; the transition makes it trail the pointer */
+.glow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 28%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(
+    closest-side,
+    #9bfad8,
+    rgba(79, 240, 176, 0.7) 35%,
+    rgba(79, 240, 176, 0.18) 70%,
+    rgba(79, 240, 176, 0)
+  );
+  opacity: 0;
+  transition:
+    opacity 300ms ease,
+    transform 500ms var(--ease-out);
+}
+
+.word[data-lit] .glow {
+  opacity: 1;
+}
+
+@keyframes sweep {
+  from {
+    --sweep: 0deg;
+  }
+  to {
+    --sweep: 92deg;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 40%, 0);
+  }
+}
+
+@keyframes band {
+  to {
+    transform: translate3d(66%, 0, 0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 479px) {
+  .links {
+    gap: 64px;
+  }
+
+  .top {
+    padding-bottom: 56px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .link::before,
+  .linkLabel,
+  .arrow {
+    transition: opacity 200ms ease, color 150ms ease;
+  }
+
+  .link:hover .linkLabel,
+  .toTop:hover .arrow {
+    transform: none;
+  }
+
+  /* everything fades in place; the light still follows the pointer, without trailing */
+  .wheel {
+    -webkit-mask-image: none;
+    mask-image: none;
+    animation: fade 600ms ease both;
+  }
+
+  .letter {
+    animation: fade 600ms ease 150ms both;
+  }
+
+  .band {
+    display: none;
+  }
+
+  .glow {
+    transition: opacity 300ms ease;
+  }
+}

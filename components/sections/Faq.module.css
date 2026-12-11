@@ -1,0 +1,151 @@
+/* Heading pinned on the left, questions down the right; stacks below 960px */
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  row-gap: var(--heading-gap);
+}
+
+@media (min-width: 960px) {
+  .layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  }
+
+  .heading {
+    position: sticky;
+    top: 48px;
+    align-self: start;
+  }
+
+  .list {
+    border-left: 1px solid var(--line);
+  }
+}
+
+.list {
+  border-block: 1px solid var(--line);
+}
+
+.item {
+  transition: background-color 150ms ease;
+}
+
+.item + .item {
+  border-top: 1px solid var(--line);
+}
+
+/* hover lights the whole item, answer included when it is open */
+@media (hover: hover) and (pointer: fine) {
+  .item:hover {
+    background: var(--surface);
+  }
+}
+
+.question {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  width: 100%;
+  padding: 24px var(--inset);
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+}
+
+/* 24px tile with a plus; opens to a mint tile with a minus */
+.toggle {
+  position: relative;
+  flex-shrink: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 4px;
+  background: var(--nav-item);
+  transition: background-color 200ms ease;
+}
+
+.toggle::before,
+.toggle::after {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 11.25px;
+  width: 10px;
+  height: 1.5px;
+  background: var(--white);
+  transition:
+    transform 200ms var(--ease-out),
+    background-color 200ms ease;
+}
+
+.toggle::after {
+  transform: rotate(90deg);
+}
+
+.open .toggle {
+  background: var(--mint);
+}
+
+.open .toggle::before,
+.open .toggle::after {
+  background: var(--ink);
+}
+
+.open .toggle::after {
+  transform: none;
+}
+
+/* Answers open by growing their row track; closed ones are hidden from
+   assistive tech once the close finishes. */
+.panel {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 300ms var(--ease-out),
+    visibility 0s linear 300ms;
+}
+
+.open .panel {
+  grid-template-rows: 1fr;
+  visibility: visible;
+  transition:
+    grid-template-rows 300ms var(--ease-out),
+    visibility 0s;
+}
+
+.panel > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.answer {
+  max-width: 560px;
+  padding: 0 var(--inset) 28px;
+  color: var(--muted);
+  font-size: 16px;
+  line-height: 26px;
+  text-wrap: pretty;
+  opacity: 0;
+  transition: opacity 200ms ease;
+}
+
+.open .answer {
+  opacity: 1;
+  transition-delay: 60ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .panel,
+  .open .panel,
+  .answer,
+  .toggle::before,
+  .toggle::after {
+    transition: none;
+  }
+}

@@ -1,0 +1,164 @@
+.hero {
+  position: relative;
+  padding: 40px var(--gutter) clamp(72px, 4.507vw + 55.1px, 120px);
+}
+
+/* Nav rule: full-bleed hairline 40px under the nav (y = 116) */
+.hero::before {
+  content: "";
+  position: absolute;
+  top: 116px;
+  left: 50%;
+  width: 100vw;
+  height: 1px;
+  background: var(--line);
+  transform: translateX(-50%);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 36px;
+}
+
+.logo {
+  display: block;
+  flex-shrink: 0;
+  transition: opacity 150ms ease;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .logo:hover {
+    opacity: 0.8;
+  }
+}
+
+/* While the welcome intro plays, its logo stands in for this one and
+   hands over the moment it lands (1.7s). */
+:global(.intro) .logo {
+  animation: logoHandover 0s linear 1700ms both;
+}
+
+:global(.intro.intro-skip) .logo {
+  animation: none;
+}
+
+@keyframes logoHandover {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.strip {
+  position: relative;
+  display: flex;
+  gap: 12px;
+}
+
+/* One hover highlight glides between the nav items (motion/navGlide.ts).
+   It is a 4% white veil on top: over an item box it reads exactly as the
+   hover grey, and white labels stay white, so no z-index juggling. */
+.glide {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 1;
+  width: 100px;
+  height: 36px;
+  background: rgba(255, 255, 255, 0.04);
+  opacity: 0;
+  pointer-events: none;
+  transform-origin: 0 50%;
+  transition:
+    transform 220ms var(--ease-out),
+    opacity 150ms ease;
+}
+
+/* Nav items drop in one by one once the logo has landed */
+.navSlot {
+  display: flex;
+  animation: navIn 500ms var(--ease-out) calc(var(--intro-nav) + 150ms + var(--ni) * 60ms) both;
+}
+
+@media (max-width: 719px) {
+  .navItem,
+  .glide {
+    display: none;
+  }
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 40px;
+  padding-top: clamp(64px, 5.258vw + 44.28px, 120px);
+}
+
+.text {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.title {
+  max-width: 760px;
+  font-size: var(--fs-display);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  text-wrap: balance;
+}
+
+.lede {
+  max-width: 480px;
+  font-size: 18px;
+  line-height: 1.5;
+  text-wrap: pretty;
+  animation: rise 800ms var(--ease-out) calc(var(--intro) + 380ms) both;
+}
+
+.cta {
+  animation: rise 800ms var(--ease-out) calc(var(--intro) + 480ms) both;
+}
+
+.graphic {
+  padding-top: clamp(56px, 3.756vw + 41.92px, 96px);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 16px, 0);
+  }
+}
+
+@keyframes navIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, -8px, 0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glide {
+    transition: opacity 150ms ease;
+  }
+
+  .lede,
+  .cta,
+  .navSlot {
+    animation-name: fade;
+    animation-duration: 400ms;
+  }
+}

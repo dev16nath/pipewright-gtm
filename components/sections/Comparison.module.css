@@ -1,0 +1,66 @@
+/*
+  Three columns that share row heights through subgrid; 1px gaps over a
+  line-coloured background draw the rules. On phones the columns stack.
+*/
+.table {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1px;
+  margin-top: var(--heading-gap);
+  background: var(--line);
+  border-block: 1px solid var(--line);
+}
+
+@media (min-width: 768px) {
+  .table {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-rows: repeat(5, auto);
+  }
+}
+
+.column {
+  display: grid;
+  grid-row: span 5;
+  grid-template-rows: subgrid;
+}
+
+.rows {
+  display: grid;
+  grid-row: span 4;
+  grid-template-rows: subgrid;
+}
+
+.cell {
+  display: flex;
+  flex-direction: column-reverse;
+  justify-content: flex-end;
+  gap: 4px;
+  padding: 24px var(--inset);
+  background: var(--bg);
+}
+
+.head {
+  flex-direction: column;
+  justify-content: flex-start;
+  padding-block: 32px;
+}
+
+.featured .cell {
+  background: var(--surface);
+}
+
+.featured .head {
+  background: var(--grad-blue);
+  box-shadow: var(--edge-strong);
+}
+
+.value {
+  font-size: 18px;
+  line-height: 28px;
+  font-weight: 500;
+}
+
+.label {
+  font-size: 14px;
+  line-height: 24px;
+}

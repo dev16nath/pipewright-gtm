@@ -1,0 +1,38 @@
+/* Large row (2 × 640) sits directly on the small row (3 × 427); they share a rule. */
+.small {
+  border-top: 0;
+}
+
+/* Text row of the large cells is 176px tall in the design */
+@media (min-width: 960px) {
+  .largeText {
+    min-height: 176px;
+  }
+}
+
+.smallCell {
+  gap: 32px;
+  padding: 40px var(--inset) 48px;
+}
+
+.smallText {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* 32px glyph tile */
+.glyph {
+  position: relative;
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border-radius: 4px;
+  background: var(--grad-raised);
+  box-shadow: var(--edge);
+}
+
+.glyph i {
+  position: absolute;
+  border-radius: 1px;
+}

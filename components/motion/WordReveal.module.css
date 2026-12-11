@@ -1,0 +1,42 @@
+/* The clip box reaches 0.15em below the line so descenders never get cut */
+.clip {
+  display: inline-block;
+  overflow: clip;
+  padding-bottom: 0.15em;
+  margin-bottom: -0.15em;
+  vertical-align: top;
+}
+
+.wordLoad,
+.wordScroll {
+  display: inline-block;
+  animation: wordIn 900ms var(--ease-out) both;
+}
+
+.wordLoad {
+  animation-delay: calc(var(--intro, 0ms) + var(--wd, 0ms));
+}
+
+.wordScroll {
+  animation-delay: var(--wd, 0ms);
+}
+
+@keyframes wordIn {
+  from {
+    transform: translate3d(0, 105%, 0);
+  }
+}
+
+@keyframes wordFade {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wordLoad,
+  .wordScroll {
+    animation-name: wordFade;
+    animation-duration: 400ms;
+  }
+}

@@ -1,0 +1,104 @@
+.button {
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  font-size: 14px;
+  line-height: 24px;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transition:
+    background-color 150ms ease,
+    color 150ms ease,
+    transform 160ms var(--ease-out);
+}
+
+/* Press feedback on every input type */
+.button:active {
+  transform: scale(0.97);
+}
+
+.primary {
+  padding: 0 16px;
+  background-color: var(--mint);
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.secondary {
+  padding: 0 16px;
+  background-color: var(--nav-item);
+  color: var(--white);
+  font-weight: 500;
+}
+
+.nav {
+  padding: 0 14px;
+  background-color: var(--nav-item);
+  color: var(--white);
+  font-weight: 400;
+}
+
+/* Hover: a 6px status pixel slides in before the label, which steps 5px right */
+.lead {
+  position: relative;
+}
+
+.pixel {
+  position: absolute;
+  left: 11px;
+  top: 15px;
+  width: 6px;
+  height: 6px;
+  border-radius: 1px;
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.primary .pixel {
+  background: var(--ink);
+}
+
+.secondary .pixel {
+  background: var(--mint);
+}
+
+.pixel,
+.label {
+  transition:
+    opacity 200ms var(--ease-out),
+    transform 200ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .primary:hover {
+    background-color: var(--mint-hover);
+  }
+
+  .secondary:hover {
+    background-color: var(--nav-item-hover);
+  }
+
+  .lead:hover .pixel {
+    opacity: 1;
+    transform: none;
+  }
+
+  .lead:hover .label {
+    transform: translate3d(5px, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button:active {
+    transform: none;
+  }
+
+  /* the pixel still fades in; nothing slides */
+  .pixel,
+  .label {
+    transition: opacity 200ms ease;
+  }
+}
